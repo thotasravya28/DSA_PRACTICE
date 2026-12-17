@@ -21,11 +21,17 @@ public class Graphs_Queue_BFS {
     
           Queue<Integer> queue = new LinkedList<>();
           queue.add(node);
-          visited[node] = true;
           
           while(!queue.isEmpty()){
               int curr = queue.poll();
+
+              if(visited[curr]){
+                  continue;
+              }
+
               visited[curr] = true;
+
+              System.out.println(node);
               
               for(int nei : adj.get(curr)){
                   if(!visited[nei]){

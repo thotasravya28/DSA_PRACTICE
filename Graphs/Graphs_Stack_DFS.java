@@ -18,22 +18,30 @@ public class Graphs_Stack_DFS {
                 }
     }
     
-    public void dfs(int node, List<List<Integer>> adj, boolean[] visited){
-    
-          Stack<Integer> stack = new Stack<>();
-          stack.push(node);
-          
-          while(!stack.isEmpty()){
-              int curr = stack.pop();
-              visited[curr] = true;
-              
-              for(int nei : adj.get(curr)){
-                  if(!visited[nei]){
-                      stack.push(nei);
-                  }
-              }
-          }
-    
+    public void dfs(int start, List<List<Integer>> adj, boolean[] visited) {
+
+        Stack<Integer> stack = new Stack<>();
+
+        stack.push(start);
+
+        while (!stack.isEmpty()) {
+
+            int node = stack.pop();
+
+            if (visited[node]) {
+                continue;
+            }
+
+            visited[node] = true;
+
+            System.out.println(node);
+
+            for (int neighbour : adj.get(node)) {
+                if (!visited[neighbour]) {
+                    stack.push(neighbour);
+                }
+            }
+        }
     }
     
 }
